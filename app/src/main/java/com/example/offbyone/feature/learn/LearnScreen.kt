@@ -288,7 +288,7 @@ fun LearnScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(
-                                        text = "Taxonomy offline: ${state.manifestError}",
+                                        text = "Topics offline · ${state.manifestError}",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = semantics.mediumText,
                                         modifier = Modifier.weight(1f)
@@ -329,7 +329,7 @@ fun LearnScreen(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Text(
-                                            text = "Offline cached problems for topic (${state.topicError ?: "No network"})",
+                                            text = "Showing cached offline problems · ${state.topicError ?: "No internet connection"}",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = semantics.mediumText,
                                             modifier = Modifier.weight(1f)

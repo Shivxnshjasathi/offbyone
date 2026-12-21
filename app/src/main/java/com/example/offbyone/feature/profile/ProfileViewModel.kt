@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.offbyone.core.database.AttemptLogEntity
 import com.example.offbyone.core.database.CatalogDao
 import com.example.offbyone.core.database.MockSessionEntity
+import com.example.offbyone.core.network.toUserFriendlyMessage
 import com.example.offbyone.core.ui.theme.ThemeMode
 import com.example.offbyone.data.preferences.AppPreferences
 import com.example.offbyone.data.repository.CatalogRepository
@@ -236,7 +237,7 @@ class ProfileViewModel @Inject constructor(
                 smartBundle.update {
                     it.copy(
                         isLoading = false,
-                        error = err.message ?: "Unable to fetch smart mastery analysis."
+                        error = err.toUserFriendlyMessage("Couldn't load smart mastery analysis right now.")
                     )
                 }
             }

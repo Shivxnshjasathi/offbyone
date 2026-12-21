@@ -248,7 +248,7 @@ fun HomeScreen(
                                     style = MaterialTheme.typography.headlineSmall
                                 )
                                 Text(
-                                    text = "Connect once to download the offline DSA catalog (${syncErr.message}).",
+                                    text = "Connect once to download the offline DSA catalog. ${syncErr.message}",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -306,7 +306,7 @@ fun HomeScreen(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Text(
-                                            text = "Daily API: $err",
+                                            text = "Daily challenge unavailable · $err",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = semantics.hardText,
                                             modifier = Modifier.weight(1f)

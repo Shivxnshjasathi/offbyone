@@ -697,7 +697,7 @@ fun ParsonsScreen(
                                 modifier = Modifier.weight(1f)
                             )
                             TextButton(onClick = viewModel::loadDrills) {
-                                Text("Retry API")
+                                Text("Retry")
                             }
                         }
                     }

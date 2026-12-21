@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.offbyone.core.database.AttemptLogEntity
+import com.example.offbyone.core.network.toUserFriendlyMessage
 import com.example.offbyone.data.preferences.AppPreferences
 import com.example.offbyone.data.repository.CatalogRepository
 import com.example.offbyone.data.repository.UserDataRepository
@@ -225,7 +226,7 @@ class HomeViewModel @Inject constructor(
                     dynamicState.update {
                         it.copy(
                             isDailyLoading = false,
-                            dailyError = err.message ?: "Unable to fetch daily challenge"
+                            dailyError = err.toUserFriendlyMessage("Couldn't load today's challenge.")
                         )
                     }
                 }
@@ -251,7 +252,7 @@ class HomeViewModel @Inject constructor(
                 dynamicState.update {
                     it.copy(
                         isSmartLoading = false,
-                        smartError = err.message ?: "Unable to load smart recommendations"
+                        smartError = err.toUserFriendlyMessage("Couldn't load smart recommendations right now.")
                     )
                 }
             }

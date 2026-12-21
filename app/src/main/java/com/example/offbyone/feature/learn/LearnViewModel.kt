@@ -3,6 +3,7 @@ package com.example.offbyone.feature.learn
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.offbyone.core.network.toUserFriendlyMessage
 import com.example.offbyone.data.preferences.AppPreferences
 import com.example.offbyone.data.repository.CatalogRepository
 import com.example.offbyone.data.repository.UserDataRepository
@@ -349,7 +350,7 @@ class LearnViewModel @Inject constructor(
                     moduleActionStates.update {
                         it + (key to (it[key] ?: ModuleActionState()).copy(
                             isLoadingMore = false,
-                            loadMoreError = err.message ?: "Unable to load next batch"
+                            loadMoreError = err.toUserFriendlyMessage("Couldn't load the next batch.")
                         ))
                     }
                 }
@@ -385,7 +386,7 @@ class LearnViewModel @Inject constructor(
             moduleActionStates.update {
                 it + (key to (it[key] ?: ModuleActionState()).copy(
                     isPrefetchingDetails = false,
-                    detailPrefetchError = res.exceptionOrNull()?.message
+                    detailPrefetchError = res.exceptionOrNull()?.toUserFriendlyMessage("Couldn't cache all problem details.")
                 ))
             }
         }
@@ -438,7 +439,7 @@ class LearnViewModel @Inject constructor(
                 dynamicState.update {
                     it.copy(
                         isLoadingMoreMedium = false,
-                        mediumLoadError = err.message ?: "Unable to load more medium problems"
+                        mediumLoadError = err.toUserFriendlyMessage("Couldn't load more medium problems.")
                     )
                 }
             }
@@ -477,7 +478,7 @@ class LearnViewModel @Inject constructor(
             }
             .onFailure { err ->
                 dynamicState.update {
-                    it.copy(manifestError = err.message ?: "Unable to load topic taxonomy")
+                    it.copy(manifestError = err.toUserFriendlyMessage("Couldn't load topic list."))
                 }
             }
     }
@@ -538,7 +539,7 @@ class LearnViewModel @Inject constructor(
                 dynamicState.update {
                     it.copy(
                         isTopicLoading = false,
-                        topicError = err.message ?: "Unable to load topic roadmap.",
+                        topicError = err.toUserFriendlyMessage("Couldn't load topic track."),
                         isOfflineTopicFallback = offlineMatches.isNotEmpty(),
                         offlineFallbackProblems = offlineMatches
                     )
@@ -632,13 +633,13 @@ class LearnViewModel @Inject constructor(
                         it.copy(
                             isBossSetLoading = false,
                             isLoadingMoreBoss = false,
-                            bossSetError = err.message ?: "Boss Mix is locked."
+                            bossSetError = err.toUserFriendlyMessage("Boss Mix is locked.")
                         )
                     } else {
                         it.copy(
                             isHardSetLoading = false,
                             isLoadingMoreHard = false,
-                            hardSetError = err.message ?: "Hard Gauntlet is locked."
+                            hardSetError = err.toUserFriendlyMessage("Hard Gauntlet is locked.")
                         )
                     }
                 }

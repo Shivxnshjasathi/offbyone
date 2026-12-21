@@ -10,6 +10,7 @@ import com.example.offbyone.core.fsrs.FsrsScheduler
 import com.example.offbyone.core.judge.JudgeCaseInput
 import com.example.offbyone.core.judge.JudgeResult
 import com.example.offbyone.core.judge.PythonJudgeClient
+import com.example.offbyone.core.network.toUserFriendlyMessage
 import com.example.offbyone.data.preferences.AppPreferences
 import com.example.offbyone.data.repository.CatalogRepository
 import com.example.offbyone.data.repository.UserDataRepository
@@ -274,7 +275,7 @@ class WorkspaceViewModel @AssistedInject constructor(
                     state.copy(
                         isLoading = false,
                         errorMessage = if (state.detail == null) {
-                            err.message ?: "Unable to load problem."
+                            err.toUserFriendlyMessage("Couldn't load this problem right now.")
                         } else {
                             null
                         }

@@ -3,6 +3,7 @@ package com.example.offbyone.feature.practice
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.offbyone.core.network.toUserFriendlyMessage
 import com.example.offbyone.data.preferences.AppPreferences
 import com.example.offbyone.data.repository.CatalogRepository
 import com.example.offbyone.data.repository.UserDataRepository
@@ -256,7 +257,7 @@ class PracticeViewModel @Inject constructor(
                     it.copy(
                         isLoading = false,
                         isLoadingMore = false,
-                        errorMessage = err.message ?: "Unable to load problems from API.",
+                        errorMessage = err.toUserFriendlyMessage("Couldn't load problems right now."),
                         hasLoadedOnce = true
                     )
                 }
@@ -298,7 +299,7 @@ class PracticeViewModel @Inject constructor(
                 pageState.update {
                     it.copy(
                         isLoadingMore = false,
-                        loadMoreError = err.message ?: "Failed to load next page"
+                        loadMoreError = err.toUserFriendlyMessage("Couldn't load more problems.")
                     )
                 }
             }
@@ -321,7 +322,10 @@ class PracticeViewModel @Inject constructor(
                 randomState.value = RandomBundle(batch = batch, isLoading = false, error = null)
             }.onFailure { err ->
                 randomState.update {
-                    it.copy(isLoading = false, error = err.message ?: "Unable to fetch random set")
+                    it.copy(
+                        isLoading = false,
+                        error = err.toUserFriendlyMessage("Couldn't fetch a random set right now.")
+                    )
                 }
             }
         }

@@ -7,6 +7,7 @@ import com.example.offbyone.core.database.RoadmapTopicSessionEntity
 import com.example.offbyone.core.network.DsaApiService
 import com.example.offbyone.core.network.IndexStreamParser
 import com.example.offbyone.core.network.normalizeRelativePath
+import com.example.offbyone.core.network.toUserFriendlyMessage
 import com.example.offbyone.core.network.unwrapOrThrow
 import com.example.offbyone.domain.model.ApiManifest
 import com.example.offbyone.domain.model.DailyChallenge
@@ -608,7 +609,7 @@ class CatalogRepository @Inject constructor(
             } catch (e: Throwable) {
                 val stillHasCatalog = catalogDao.getProblemCount() > 0
                 _syncState.value = SyncState.Error(
-                    message = e.message ?: "Unable to sync catalog",
+                    message = e.toUserFriendlyMessage("Unable to sync offline catalog. Check your connection and try again."),
                     hasCachedCatalog = stillHasCatalog
                 )
                 Result.failure(e)

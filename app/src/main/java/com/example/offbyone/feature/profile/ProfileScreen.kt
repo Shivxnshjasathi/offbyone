@@ -1199,7 +1199,7 @@ private fun SmartMasterySection(
                         }
                         Column(horizontalAlignment = Alignment.End) {
                             Text(
-                                text = "${analysis.solvedCount} API solved",
+                                text = "${analysis.solvedCount} solved",
                                 style = MonoTabularStyle.copy(
                                     fontSize = MaterialTheme.typography.titleSmall.fontSize,
                                     fontWeight = FontWeight.Bold
@@ -1272,7 +1272,7 @@ private fun SmartMasterySection(
 
                     if (analysis.weakestPatterns.isNotEmpty()) {
                         Text(
-                            text = "Weakest Patterns (Smart API)",
+                            text = "Weakest Patterns",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurface
                         )

@@ -19,6 +19,9 @@ import com.example.offbyone.core.network.ApiException
 import com.example.offbyone.core.network.DsaApiService
 import com.example.offbyone.core.network.IndexStreamParser
 import com.example.offbyone.core.network.NetworkModule
+import com.example.offbyone.core.network.toUserFriendlyMessage
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
 import com.example.offbyone.data.repository.CatalogRepository
 import com.example.offbyone.data.repository.UserDataRepository
 import com.example.offbyone.domain.util.SolvedBitmaskCodec
@@ -641,6 +644,32 @@ class DynamicApiMigrationTest {
         assertTrue(revealed.showSolution)
         assertNotNull(revealed.revealedCorrectOrder)
         assertEquals(true, revealed.checkResult?.orderChecked)
+    }
+
+    @Test
+    fun `user-friendly error formatter hides hostnames, Vercel, and raw API text`() {
+        val dnsErr = UnknownHostException("Unable to resolve host \"dsa-api-ten.vercel.app\": No address associated with hostname")
+        val dnsMsg = dnsErr.toUserFriendlyMessage()
+        assertFalse(dnsMsg.contains("vercel", ignoreCase = true))
+        assertFalse(dnsMsg.contains("dsa-api", ignoreCase = true))
+        assertTrue(dnsMsg.contains("offline", ignoreCase = true))
+
+        val ioLeak = java.io.IOException("Failed to connect to dsa-api-ten.vercel.app/1.2.3.4:443")
+        val ioMsg = ioLeak.toUserFriendlyMessage("Couldn't connect right now.")
+        assertFalse(ioMsg.contains("vercel", ignoreCase = true))
+        assertFalse(ioMsg.contains("dsa-api", ignoreCase = true))
+
+        val timeoutMsg = SocketTimeoutException("timeout").toUserFriendlyMessage()
+        assertTrue(timeoutMsg.contains("timed out", ignoreCase = true))
+
+        val server502 = ApiException(code = "HTTP_502", message = "Bad Gateway from Vercel", httpStatus = 502)
+        val serverMsg = server502.toUserFriendlyMessage()
+        assertFalse(serverMsg.contains("vercel", ignoreCase = true))
+        assertTrue(serverMsg.contains("unavailable", ignoreCase = true))
+
+        val domainMsg = ApiException(code = "HARD_SET_LOCKED", message = "Complete core stage first", httpStatus = 403)
+            .toUserFriendlyMessage()
+        assertEquals("Complete core stage first", domainMsg)
     }
 }
 

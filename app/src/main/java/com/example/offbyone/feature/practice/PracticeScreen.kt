@@ -494,7 +494,7 @@ fun PracticeScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = state.errorMessage ?: "API request failed",
+                                    text = state.errorMessage ?: "Unable to load problems right now.",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = semantics.hardText,
                                     modifier = Modifier.weight(1f)

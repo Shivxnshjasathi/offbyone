@@ -3,6 +3,7 @@ package com.example.offbyone.feature.drills
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.offbyone.core.network.toUserFriendlyMessage
 import com.example.offbyone.data.repository.CatalogRepository
 import com.example.offbyone.domain.model.DynamicParsonsItem
 import com.example.offbyone.domain.model.DynamicPatternSprintItem
@@ -201,7 +202,7 @@ class PatternSprintViewModel @AssistedInject constructor(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = err.message ?: "Unable to load Pattern Sprint.",
+                        errorMessage = err.toUserFriendlyMessage("Couldn't load Pattern Sprint right now."),
                         items = emptyList(),
                         currentItem = null
                     )
@@ -312,7 +313,7 @@ class PatternSprintViewModel @AssistedInject constructor(
                 _uiState.update {
                     it.copy(
                         isFetchingStatement = false,
-                        statementOfflineError = err.message ?: "Problem statement unavailable."
+                        statementOfflineError = err.toUserFriendlyMessage("Problem statement unavailable offline.")
                     )
                 }
             }
@@ -465,10 +466,11 @@ class ParsonsViewModel @AssistedInject constructor(
                     )
                 }
             }.onFailure { err ->
+                val friendlyErr = err.toUserFriendlyMessage("Couldn't load remote puzzles right now.")
                 loadOfflineFallback(
                     topic = topic,
-                    banner = "Offline practice mode (${err.message ?: "API unreachable"})",
-                    hardFailureMessage = err.message
+                    banner = "Offline practice mode · $friendlyErr",
+                    hardFailureMessage = friendlyErr
                 )
             }
         }
@@ -665,7 +667,7 @@ class ParsonsViewModel @AssistedInject constructor(
                     _uiState.update {
                         it.copy(
                             isRevealing = false,
-                            revealError = "API did not return correct_order for ${drill.id}."
+                            revealError = "Solution order isn't available for this puzzle yet."
                         )
                     }
                 } else {
@@ -683,7 +685,7 @@ class ParsonsViewModel @AssistedInject constructor(
                 _uiState.update {
                     it.copy(
                         isRevealing = false,
-                        revealError = err.message ?: "Unable to reveal solution."
+                        revealError = err.toUserFriendlyMessage("Couldn't verify the solution right now.")
                     )
                 }
             }
