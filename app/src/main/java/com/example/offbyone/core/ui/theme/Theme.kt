@@ -14,25 +14,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 enum class ThemeMode {
-    DARK,
+    SYSTEM,
     LIGHT,
-    SYSTEM
+    DARK
 }
 
 @Immutable
 data class SemanticColors(
-    val isDark: Boolean,
-    val codeSurface: Color,
-    val mutedText: Color,
-    val subtleBorder: Color,
-    val primaryLip: Color,
-    val streakAccent: Color,
-    val streakText: Color,
-    val streakContainer: Color,
-    val mintSuccess: Color,
-    val mintSuccessLip: Color,
-    val heroGradientStart: Color,
-    val heroGradientEnd: Color,
     val easyDot: Color,
     val easyText: Color,
     val easyContainer: Color,
@@ -42,69 +30,41 @@ data class SemanticColors(
     val hardDot: Color,
     val hardText: Color,
     val hardContainer: Color,
-    val reCeDot: Color,
     val ac: Color,
     val acContainer: Color,
     val wa: Color,
     val waContainer: Color,
     val tle: Color,
     val tleContainer: Color,
-    val re: Color,
-    val reContainer: Color,
-    val ce: Color,
-    val ceContainer: Color,
-    val heatmapRamp: List<Color>
-)
+    val reCe: Color,
+    val reCeContainer: Color,
+    val heatmapLevels: List<Color>,
+    val streakAccent: Color,
+    val streakText: Color,
+    val streakContainer: Color,
+    val heroStart: Color,
+    val heroEnd: Color,
+    val heroAccent: Color,
+    val mintSuccess: Color,
+    val hairlineStrong: Color,
+    val surfaceElevated: Color,
+    val heroGlow: Color,
+    val heroOnSurface: Color,
+    val heroOnSurfaceMuted: Color,
+    val dotGrid: Color,
+    val hardShadow: Color,
+    val isDark: Boolean,
+    val codeSurface: Color = surfaceElevated
+) {
+    val re: Color get() = reCe
+    val reContainer: Color get() = reCeContainer
+    val heatmapRamp: List<Color> get() = heatmapLevels
+}
 
-private val DarkSemanticColors = SemanticColors(
-    isDark = true,
-    codeSurface = JoyDarkCodeSurface,
-    mutedText = JoyDarkMuted,
-    subtleBorder = JoyDarkOutlineVariant,
-    primaryLip = JoyDarkPrimaryLip,
-    streakAccent = StreakOrangeDark,
-    streakText = StreakOrangeDark,
-    streakContainer = StreakOrangeContainerDark,
-    mintSuccess = MintSuccessDark,
-    mintSuccessLip = MintSuccessLipDark,
-    heroGradientStart = HeroGradientStartDark,
-    heroGradientEnd = HeroGradientEndDark,
-    easyDot = EasyTextDark,
-    easyText = EasyTextDark,
-    easyContainer = EasyContainerDark,
-    mediumDot = MediumTextDark,
-    mediumText = MediumTextDark,
-    mediumContainer = MediumContainerDark,
-    hardDot = HardTextDark,
-    hardText = HardTextDark,
-    hardContainer = HardContainerDark,
-    reCeDot = ReCeTextDark,
-    ac = EasyTextDark,
-    acContainer = EasyContainerDark,
-    wa = HardTextDark,
-    waContainer = HardContainerDark,
-    tle = MediumTextDark,
-    tleContainer = MediumContainerDark,
-    re = ReCeTextDark,
-    reContainer = ReCeContainerDark,
-    ce = ReCeTextDark,
-    ceContainer = ReCeContainerDark,
-    heatmapRamp = HeatmapDarkRamp
-)
+val LocalSemanticColors = staticCompositionLocalOf { LightSemanticColors }
+val LocalCodeFontSize = staticCompositionLocalOf { 14 }
 
 private val LightSemanticColors = SemanticColors(
-    isDark = false,
-    codeSurface = JoyLightCodeSurface,
-    mutedText = JoyLightMuted,
-    subtleBorder = JoyLightOutlineVariant,
-    primaryLip = JoyLightPrimaryLip,
-    streakAccent = StreakOrangeLight,
-    streakText = StreakOrangeTextLight,
-    streakContainer = StreakOrangeContainerLight,
-    mintSuccess = MintSuccessLight,
-    mintSuccessLip = MintSuccessLipLight,
-    heroGradientStart = HeroGradientStartLight,
-    heroGradientEnd = HeroGradientEndLight,
     easyDot = EasyDotLight,
     easyText = EasyTextLight,
     easyContainer = EasyContainerLight,
@@ -114,87 +74,139 @@ private val LightSemanticColors = SemanticColors(
     hardDot = HardDotLight,
     hardText = HardTextLight,
     hardContainer = HardContainerLight,
-    reCeDot = ReCeDotLight,
-    ac = EasyTextLight,
-    acContainer = EasyContainerLight,
-    wa = HardTextLight,
-    waContainer = HardContainerLight,
-    tle = MediumTextLight,
-    tleContainer = MediumContainerLight,
-    re = ReCeTextLight,
-    reContainer = ReCeContainerLight,
-    ce = ReCeTextLight,
-    ceContainer = ReCeContainerLight,
-    heatmapRamp = HeatmapLightRamp
+    ac = AcTextLight,
+    acContainer = AcContainerLight,
+    wa = WaTextLight,
+    waContainer = WaContainerLight,
+    tle = TleTextLight,
+    tleContainer = TleContainerLight,
+    reCe = ReCeTextLight,
+    reCeContainer = ReCeContainerLight,
+    heatmapLevels = listOf(HeatmapLight0, HeatmapLight1, HeatmapLight2, HeatmapLight3, HeatmapLight4),
+    streakAccent = StreakAmberLight,
+    streakText = StreakTextLight,
+    streakContainer = StreakContainerLight,
+    heroStart = HeroTicketSurfaceLight,
+    heroEnd = Color(0xFFFFF1DE),
+    heroAccent = HeroTicketBorderLight,
+    mintSuccess = EasyDotLight,
+    hairlineStrong = WorkbenchLightOutlineStrong,
+    surfaceElevated = WorkbenchLightSurfaceMid,
+    heroGlow = HeroGlowLight,
+    heroOnSurface = HeroInkPrimaryLight,
+    heroOnSurfaceMuted = HeroInkMutedLight,
+    dotGrid = WorkbenchLightDotGrid,
+    hardShadow = WorkbenchLightHardShadow,
+    isDark = false
 )
 
-val LocalSemanticColors = staticCompositionLocalOf { DarkSemanticColors }
-val LocalCodeFontSize = staticCompositionLocalOf { 14 }
-
-private val DarkColorScheme = darkColorScheme(
-    primary = JoyDarkPrimary,
-    onPrimary = JoyDarkOnPrimary,
-    primaryContainer = JoyDarkPrimaryContainer,
-    onPrimaryContainer = JoyDarkOnPrimaryContainer,
-    secondary = StreakOrangeDark,
-    onSecondary = Color(0xFF1A1D2E),
-    secondaryContainer = JoyDarkSurfaceHigh,
-    onSecondaryContainer = JoyDarkOnSurface,
-    tertiary = MintSuccessDark,
-    onTertiary = Color(0xFF0A241E),
-    background = JoyDarkBackground,
-    onBackground = JoyDarkOnSurface,
-    surface = JoyDarkSurfaceLow,
-    onSurface = JoyDarkOnSurface,
-    surfaceVariant = JoyDarkSurfaceLow,
-    onSurfaceVariant = JoyDarkOnSurfaceVariant,
-    surfaceContainerLowest = JoyDarkBackground,
-    surfaceContainerLow = JoyDarkSurfaceLow,
-    surfaceContainer = JoyDarkSurfaceLow,
-    surfaceContainerHigh = JoyDarkSurfaceHigh,
-    surfaceContainerHighest = JoyDarkPrimaryContainer,
-    surfaceTint = Color.Transparent,
-    outline = JoyDarkOutlineVariant,
-    outlineVariant = JoyDarkOutlineVariant,
-    error = HardTextDark,
-    onError = Color(0xFF1A1D2E)
+private val DarkSemanticColors = SemanticColors(
+    easyDot = EasyDotDark,
+    easyText = EasyTextDark,
+    easyContainer = EasyContainerDark,
+    mediumDot = MediumDotDark,
+    mediumText = MediumTextDark,
+    mediumContainer = MediumContainerDark,
+    hardDot = HardDotDark,
+    hardText = HardTextDark,
+    hardContainer = HardContainerDark,
+    ac = AcTextDark,
+    acContainer = AcContainerDark,
+    wa = WaTextDark,
+    waContainer = WaContainerDark,
+    tle = TleTextDark,
+    tleContainer = TleContainerDark,
+    reCe = ReCeTextDark,
+    reCeContainer = ReCeContainerDark,
+    heatmapLevels = listOf(HeatmapDark0, HeatmapDark1, HeatmapDark2, HeatmapDark3, HeatmapDark4),
+    streakAccent = StreakAmberDark,
+    streakText = StreakTextDark,
+    streakContainer = StreakContainerDark,
+    heroStart = HeroTicketSurfaceDark,
+    heroEnd = Color(0xFF1E222E),
+    heroAccent = HeroTicketBorderDark,
+    mintSuccess = EasyDotDark,
+    hairlineStrong = WorkbenchDarkOutlineStrong,
+    surfaceElevated = WorkbenchDarkSurfaceMid,
+    heroGlow = HeroGlowDark,
+    heroOnSurface = HeroInkPrimary,
+    heroOnSurfaceMuted = HeroInkMuted,
+    dotGrid = WorkbenchDarkDotGrid,
+    hardShadow = WorkbenchDarkHardShadow,
+    isDark = true
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = JoyLightPrimary,
-    onPrimary = JoyLightOnPrimary,
-    primaryContainer = JoyLightPrimaryContainer,
-    onPrimaryContainer = JoyLightOnPrimaryContainer,
-    secondary = StreakOrangeLight,
-    onSecondary = JoyLightOnSurface,
-    secondaryContainer = JoyLightSurfaceHigh,
-    onSecondaryContainer = JoyLightOnSurface,
-    tertiary = MintSuccessLight,
+    primary = WorkbenchLightPrimary,
+    onPrimary = WorkbenchLightOnPrimary,
+    primaryContainer = WorkbenchLightPrimaryContainer,
+    onPrimaryContainer = WorkbenchLightOnPrimaryContainer,
+    secondary = WorkbenchLightSecondary,
+    onSecondary = WorkbenchLightOnSecondary,
+    secondaryContainer = WorkbenchLightSecondaryContainer,
+    onSecondaryContainer = WorkbenchLightOnSecondaryContainer,
+    tertiary = StreakAmberLight,
     onTertiary = Color.White,
-    background = JoyLightBackground,
-    onBackground = JoyLightOnSurface,
-    surface = JoyLightSurfaceLow,
-    onSurface = JoyLightOnSurface,
-    surfaceVariant = JoyLightSurfaceLow,
-    onSurfaceVariant = JoyLightOnSurfaceVariant,
-    surfaceContainerLowest = JoyLightBackground,
-    surfaceContainerLow = JoyLightSurfaceLow,
-    surfaceContainer = JoyLightSurfaceLow,
-    surfaceContainerHigh = JoyLightSurfaceHigh,
-    surfaceContainerHighest = JoyLightPrimaryContainer,
-    surfaceTint = Color.Transparent,
-    outline = JoyLightOutlineVariant,
-    outlineVariant = JoyLightOutlineVariant,
-    error = HardTextLight,
-    onError = Color.White
+    tertiaryContainer = StreakContainerLight,
+    onTertiaryContainer = StreakTextLight,
+    background = WorkbenchLightBackground,
+    onBackground = WorkbenchLightOnSurface,
+    surface = WorkbenchLightSurfaceLow,
+    onSurface = WorkbenchLightOnSurface,
+    surfaceVariant = WorkbenchLightSurfaceMid,
+    onSurfaceVariant = WorkbenchLightOnSurfaceVariant,
+    surfaceContainerLowest = WorkbenchLightBackground,
+    surfaceContainerLow = WorkbenchLightSurfaceLow,
+    surfaceContainer = WorkbenchLightSurfaceMid,
+    surfaceContainerHigh = WorkbenchLightSurfaceHigh,
+    surfaceContainerHighest = Color(0xFFD6D2C6),
+    outline = WorkbenchLightOutlineStrong,
+    outlineVariant = WorkbenchLightOutline,
+    error = HardDotLight,
+    onError = Color.White,
+    errorContainer = HardContainerLight,
+    onErrorContainer = HardTextLight
 )
 
+private val DarkColorScheme = darkColorScheme(
+    primary = WorkbenchDarkPrimary,
+    onPrimary = WorkbenchDarkOnPrimary,
+    primaryContainer = WorkbenchDarkPrimaryContainer,
+    onPrimaryContainer = WorkbenchDarkOnPrimaryContainer,
+    secondary = WorkbenchDarkSecondary,
+    onSecondary = WorkbenchDarkOnSecondary,
+    secondaryContainer = WorkbenchDarkSecondaryContainer,
+    onSecondaryContainer = WorkbenchDarkOnSecondaryContainer,
+    tertiary = StreakAmberDark,
+    onTertiary = Color(0xFF1A1200),
+    tertiaryContainer = StreakContainerDark,
+    onTertiaryContainer = StreakTextDark,
+    background = WorkbenchDarkBackground,
+    onBackground = WorkbenchDarkOnSurface,
+    surface = WorkbenchDarkSurfaceLow,
+    onSurface = WorkbenchDarkOnSurface,
+    surfaceVariant = WorkbenchDarkSurfaceMid,
+    onSurfaceVariant = WorkbenchDarkOnSurfaceVariant,
+    surfaceContainerLowest = Color(0xFF07080A),
+    surfaceContainerLow = WorkbenchDarkSurfaceLow,
+    surfaceContainer = WorkbenchDarkSurfaceMid,
+    surfaceContainerHigh = WorkbenchDarkSurfaceHigh,
+    surfaceContainerHighest = Color(0xFF2E3340),
+    outline = WorkbenchDarkOutlineStrong,
+    outlineVariant = WorkbenchDarkOutline,
+    error = HardDotDark,
+    onError = Color(0xFF2B0711),
+    errorContainer = HardContainerDark,
+    onErrorContainer = HardTextDark
+)
+
+// Crisp, technical machined radii — sharp enough to feel like a real instrument, never generic bubbly AI cards
 private val OffByOneShapes = Shapes(
-    extraSmall = RoundedCornerShape(6.dp),
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(14.dp),
-    large = RoundedCornerShape(16.dp),
-    extraLarge = RoundedCornerShape(20.dp)
+    extraSmall = RoundedCornerShape(4.dp),
+    small = RoundedCornerShape(8.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(14.dp),
+    extraLarge = RoundedCornerShape(16.dp)
 )
 
 @Composable
@@ -203,17 +215,17 @@ fun OffByOneTheme(
     codeFontSizeSp: Int = 14,
     content: @Composable () -> Unit
 ) {
-    val darkTheme = when (themeMode) {
+    val useDark = when (themeMode) {
         ThemeMode.DARK -> true
         ThemeMode.LIGHT -> false
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
 
-    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
-    val semanticColors = if (darkTheme) DarkSemanticColors else LightSemanticColors
+    val colorScheme = if (useDark) DarkColorScheme else LightColorScheme
+    val semantics = if (useDark) DarkSemanticColors else LightSemanticColors
 
     CompositionLocalProvider(
-        LocalSemanticColors provides semanticColors,
+        LocalSemanticColors provides semantics,
         LocalCodeFontSize provides codeFontSizeSp
     ) {
         MaterialTheme(

@@ -46,8 +46,11 @@ import com.example.offbyone.core.ui.components.AestheticCard
 import com.example.offbyone.core.ui.components.DifficultyBadge
 import com.example.offbyone.core.ui.components.GamifiedHeroBannerCard
 import com.example.offbyone.core.ui.components.TactileButton
+import com.example.offbyone.core.ui.theme.EditorialOverlineStyle
+import com.example.offbyone.core.ui.theme.EditorialStatStyle
 import com.example.offbyone.core.ui.theme.LocalSemanticColors
 import com.example.offbyone.core.ui.theme.MonoTabularStyle
+import androidx.compose.ui.unit.sp
 import com.example.offbyone.domain.model.ProblemStatus
 import java.util.Locale
 
@@ -70,7 +73,8 @@ fun MockSessionScreen(
 
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp),
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             TopAppBar(
                 title = {
@@ -147,7 +151,7 @@ fun MockSessionScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
+                    containerColor = Color.Transparent
                 )
             )
         }
@@ -299,7 +303,7 @@ fun MockSessionScreen(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(18.dp),
+                                    .padding(20.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -309,38 +313,33 @@ fun MockSessionScreen(
                                 ) {
                                     Text(
                                         text = "MOCK SCORECARD",
-                                        style = MaterialTheme.typography.labelSmall.copy(
-                                            fontWeight = FontWeight.Bold
-                                        ),
-                                        color = Color.White.copy(alpha = 0.85f)
+                                        style = EditorialOverlineStyle,
+                                        color = semantics.heroOnSurfaceMuted
                                     )
                                     Text(
                                         text = "$solvedCount / ${state.problems.size} solved",
-                                        style = MonoTabularStyle.copy(
-                                            fontSize = MaterialTheme.typography.headlineMedium.fontSize,
-                                            fontWeight = FontWeight.Bold
-                                        ),
-                                        color = Color.White
+                                        style = EditorialStatStyle.copy(fontSize = 30.sp),
+                                        color = semantics.heroOnSurface
                                     )
                                     Text(
                                         text = "Time elapsed: ${state.elapsedMinutes} min of ${session.durationMinutes} min",
                                         style = MonoTabularStyle.copy(
-                                            fontSize = MaterialTheme.typography.bodyMedium.fontSize
+                                            fontSize = MaterialTheme.typography.bodySmall.fontSize
                                         ),
-                                        color = Color.White.copy(alpha = 0.88f)
+                                        color = semantics.heroOnSurfaceMuted
                                     )
                                 }
                                 Surface(
-                                    modifier = Modifier.size(48.dp),
-                                    shape = CircleShape,
-                                    color = Color.White.copy(alpha = 0.18f),
-                                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.30f))
+                                    modifier = Modifier.size(50.dp),
+                                    shape = RoundedCornerShape(16.dp),
+                                    color = semantics.heroGlow.copy(alpha = 0.16f),
+                                    border = BorderStroke(1.dp, semantics.heroGlow.copy(alpha = 0.35f))
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Icon(
                                             imageVector = AppIcons.EmojiEvents,
                                             contentDescription = null,
-                                            tint = Color.White,
+                                            tint = semantics.heroGlow,
                                             modifier = Modifier.size(26.dp)
                                         )
                                     }

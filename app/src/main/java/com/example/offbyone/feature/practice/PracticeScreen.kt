@@ -1,16 +1,20 @@
 package com.example.offbyone.feature.practice
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -32,6 +36,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -44,11 +49,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.offbyone.core.ui.components.AestheticCard
@@ -87,27 +97,49 @@ fun PracticeScreen(
 
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp),
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             TopAppBar(
                 title = {
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = "Practice",
-                            style = MaterialTheme.typography.headlineSmall
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = "Practice",
+                                style = MaterialTheme.typography.headlineMedium
+                            )
+                            Surface(
+                                shape = RoundedCornerShape(5.dp),
+                                color = MaterialTheme.colorScheme.primaryContainer,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
+                            ) {
+                                Text(
+                                    text = "LEDGER",
+                                    style = MonoTabularStyle.copy(
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        letterSpacing = 0.8.sp
+                                    ),
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                )
+                            }
+                        }
                         val totalCount = state.apiManifest?.totalProblems ?: state.manifest?.totalProblems
                         if (totalCount != null && totalCount > 0) {
                             Text(
-                                text = "$totalCount API catalog problems",
-                                style = MonoTabularStyle.copy(fontSize = MaterialTheme.typography.labelSmall.fontSize),
+                                text = "$totalCount catalog problems · local Python judge",
+                                style = MonoTabularStyle.copy(fontSize = 11.sp),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
+                    containerColor = Color.Transparent
                 )
             )
         }
@@ -143,6 +175,7 @@ fun PracticeScreen(
                             icon = AppIcons.Bolt,
                             accentColor = semantics.streakText,
                             accentContainer = semantics.streakContainer,
+                            indexLabel = "[S]",
                             onClick = onOpenPatternSprint,
                             modifier = Modifier.weight(1f)
                         )
@@ -152,6 +185,7 @@ fun PracticeScreen(
                             icon = AppIcons.Extension,
                             accentColor = semantics.easyText,
                             accentContainer = semantics.easyContainer,
+                            indexLabel = "[P]",
                             onClick = onOpenParsons,
                             modifier = Modifier.weight(1f)
                         )
@@ -166,7 +200,12 @@ fun PracticeScreen(
                             viewModel.clearRandomBatch()
                             viewModel.onQueryChanged(it)
                         },
-                        placeholder = { Text("Search title, slug, or keyword…") },
+                        placeholder = {
+                            Text(
+                                text = "> search title, slug, or tag…",
+                                style = MonoTabularStyle.copy(fontSize = 13.sp)
+                            )
+                        },
                         leadingIcon = { Icon(AppIcons.Search, contentDescription = null) },
                         trailingIcon = {
                             if (state.filter.query.isNotEmpty()) {
@@ -176,12 +215,12 @@ fun PracticeScreen(
                             }
                         },
                         singleLine = true,
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(10.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                             unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                             focusedBorderColor = MaterialTheme.colorScheme.primary,
-                            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
+                            unfocusedBorderColor = semantics.hairlineStrong
                         ),
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -671,77 +710,117 @@ private fun ProblemListCard(
         }.joinToString(" · ")
     }
 
+    val diffStripeColor = when (problem.difficulty.lowercase()) {
+        "easy" -> semantics.easyDot
+        "medium" -> semantics.mediumDot
+        "hard" -> semantics.hardDot
+        else -> MaterialTheme.colorScheme.primary
+    }
+
     AestheticCard(
         onClick = onOpen,
         borderColor = if (status == ProblemStatus.SOLVED) {
-            semantics.easyDot.copy(alpha = 0.35f)
+            semantics.easyDot.copy(alpha = 0.55f)
         } else {
-            MaterialTheme.colorScheme.outlineVariant
+            semantics.hairlineStrong
         }
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 68.dp)
-                .padding(start = 14.dp, end = 6.dp, top = 12.dp, bottom = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                .height(IntrinsicSize.Min)
         ) {
-            when (status) {
-                ProblemStatus.SOLVED -> Icon(
-                    AppIcons.CheckCircle,
-                    contentDescription = "Solved",
-                    tint = semantics.easyText,
-                    modifier = Modifier.size(18.dp)
-                )
-
-                ProblemStatus.ATTEMPTED -> Icon(
-                    AppIcons.RadioButtonChecked,
-                    contentDescription = "Attempted",
-                    tint = semantics.mediumText,
-                    modifier = Modifier.size(18.dp)
-                )
-
-                ProblemStatus.UNSEEN -> Unit
-            }
-
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
+            // Left difficulty signal bar
+            Box(
+                modifier = Modifier
+                    .width(4.dp)
+                    .fillMaxHeight()
+                    .background(diffStripeColor)
+            )
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 66.dp)
+                    .padding(start = 12.dp, end = 4.dp, top = 11.dp, bottom = 11.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Text(
-                    text = "$displayNumber. ${problem.title}",
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                when (status) {
+                    ProblemStatus.SOLVED -> Icon(
+                        AppIcons.CheckCircle,
+                        contentDescription = "Solved",
+                        tint = semantics.easyText,
+                        modifier = Modifier.size(18.dp)
+                    )
+
+                    ProblemStatus.ATTEMPTED -> Icon(
+                        AppIcons.RadioButtonChecked,
+                        contentDescription = "Attempted",
+                        tint = semantics.mediumText,
+                        modifier = Modifier.size(18.dp)
+                    )
+
+                    ProblemStatus.UNSEEN -> Unit
+                }
+
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
-                    DifficultyBadge(difficulty = problem.difficulty)
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (needsReviewWarning) semantics.mediumText else MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(4.dp),
+                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                        ) {
+                            Text(
+                                text = "#$displayNumber",
+                                style = MonoTabularStyle.copy(
+                                    fontSize = 10.5.sp,
+                                    fontWeight = FontWeight.Bold
+                                ),
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                            )
+                        }
+                        Text(
+                            text = problem.title,
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        DifficultyBadge(difficulty = problem.difficulty)
+                        Text(
+                            text = subtitle,
+                            style = MonoTabularStyle.copy(fontSize = 10.5.sp),
+                            color = if (needsReviewWarning) semantics.mediumText else MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+
+                IconButton(
+                    onClick = {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onToggleBookmark()
+                    }
+                ) {
+                    Icon(
+                        imageVector = if (isBookmarked) AppIcons.Bookmark else AppIcons.BookmarkBorder,
+                        contentDescription = if (isBookmarked) "Remove bookmark" else "Bookmark problem",
+                        tint = if (isBookmarked) semantics.streakAccent else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-            }
-
-            IconButton(
-                onClick = {
-                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    onToggleBookmark()
-                }
-            ) {
-                Icon(
-                    imageVector = if (isBookmarked) AppIcons.Bookmark else AppIcons.BookmarkBorder,
-                    contentDescription = if (isBookmarked) "Remove bookmark" else "Bookmark problem",
-                    tint = if (isBookmarked) semantics.streakAccent else MaterialTheme.colorScheme.onSurfaceVariant
-                )
             }
         }
     }

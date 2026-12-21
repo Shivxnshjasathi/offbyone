@@ -64,9 +64,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -78,6 +81,8 @@ import com.example.offbyone.core.ui.components.HeuristicDisclaimerRow
 import com.example.offbyone.core.ui.components.MonochromeSegmentedControl
 import com.example.offbyone.core.ui.components.SectionHeaderRow
 import com.example.offbyone.core.ui.components.TactileButton
+import com.example.offbyone.core.ui.theme.EditorialOverlineStyle
+import com.example.offbyone.core.ui.theme.EditorialStatStyle
 import com.example.offbyone.core.ui.theme.LocalSemanticColors
 import com.example.offbyone.core.ui.theme.MonoTabularStyle
 import com.example.offbyone.core.ui.theme.ThemeMode
@@ -146,17 +151,39 @@ fun ProfileScreen(
 
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp),
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
-                        text = "Profile & Mocks",
-                        style = MaterialTheme.typography.headlineSmall
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = "Profile",
+                            style = MaterialTheme.typography.headlineMedium
+                        )
+                        Surface(
+                            shape = RoundedCornerShape(5.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
+                        ) {
+                            Text(
+                                text = "STATS & MOCKS",
+                                style = MonoTabularStyle.copy(
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 0.8.sp
+                                ),
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
+                    containerColor = Color.Transparent
                 )
             )
         }
@@ -218,7 +245,7 @@ fun ProfileScreen(
 
             // Timed Mocks Section
             item(key = "mocks_section", contentType = "mocks_section") {
-                SectionHeaderRow(title = "Timed Interview Mocks", trailing = "Offline")
+                SectionHeaderRow(title = "Timed Interview Mocks", trailing = "Offline", indexLabel = "01")
                 Spacer(Modifier.height(8.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     state.activeMockSession?.let { active ->
@@ -226,37 +253,36 @@ fun ProfileScreen(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(18.dp),
+                                    .padding(20.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column(
                                     modifier = Modifier.weight(1f),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                                    verticalArrangement = Arrangement.spacedBy(5.dp)
                                 ) {
                                     Text(
                                         text = "ACTIVE MOCK IN PROGRESS",
-                                        style = MaterialTheme.typography.labelSmall.copy(
-                                            fontWeight = FontWeight.Bold
-                                        ),
-                                        color = Color.White.copy(alpha = 0.85f)
+                                        style = EditorialOverlineStyle,
+                                        color = semantics.heroOnSurfaceMuted
                                     )
                                     Text(
                                         text = active.title,
-                                        style = MaterialTheme.typography.titleMedium,
-                                        color = Color.White
+                                        style = MaterialTheme.typography.titleLarge,
+                                        color = semantics.heroOnSurface
                                     )
                                 }
                                 Surface(
-                                    shape = CircleShape,
-                                    color = Color.White.copy(alpha = 0.20f),
-                                    modifier = Modifier.size(38.dp)
+                                    shape = RoundedCornerShape(14.dp),
+                                    color = semantics.heroGlow.copy(alpha = 0.18f),
+                                    border = BorderStroke(1.dp, semantics.heroGlow.copy(alpha = 0.35f)),
+                                    modifier = Modifier.size(40.dp)
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Icon(
                                             imageVector = AppIcons.PlayArrow,
                                             contentDescription = "Resume mock",
-                                            tint = Color.White
+                                            tint = semantics.heroGlow
                                         )
                                     }
                                 }
@@ -767,23 +793,20 @@ private fun StatBentoCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+                .padding(horizontal = 14.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(
-                text = value,
-                style = MonoTabularStyle.copy(
-                    fontSize = MaterialTheme.typography.headlineSmall.fontSize,
-                    fontWeight = FontWeight.Bold
-                ),
-                color = accentColor
-            )
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelSmall,
+                text = label.uppercase(),
+                style = EditorialOverlineStyle.copy(fontSize = 9.5.sp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = value,
+                style = EditorialStatStyle.copy(fontSize = 30.sp),
+                color = accentColor
             )
         }
     }

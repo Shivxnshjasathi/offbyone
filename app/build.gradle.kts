@@ -52,12 +52,19 @@ android {
     }
 
     packaging {
+        jniLibs {
+            // Compress Chaquopy Python native .so libraries in the APK (~7 MB saved per ABI)
+            useLegacyPackaging = true
+        }
         resources {
             excludes += listOf(
                 "META-INF/LICENSE*",
                 "META-INF/NOTICE*",
                 "META-INF/AL2.0",
                 "META-INF/LGPL2.1",
+                "META-INF/DEPENDENCIES",
+                "META-INF/*.version",
+                "META-INF/com/android/build/gradle/*",
                 "DebugProbesKt.bin",
                 "kotlin-tooling-metadata.json"
             )
@@ -86,6 +93,10 @@ android {
             isShrinkResources = true
             buildConfigField("String", "API_BASE_URL", "\"$prodBaseUrl\"")
             buildConfigField("String", "API_ENVIRONMENT", "\"production\"")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
             optimization {
                 enable = true
             }

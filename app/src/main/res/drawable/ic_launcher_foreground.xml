@@ -5,61 +5,55 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Tactile Drop Shadows -->
+    <!-- 3D Hard Offset Shadow Plate -->
     <path
-        android:fillColor="#00000000"
-        android:pathData="M40,37 L32,37 L32,75 L40,75"
-        android:strokeWidth="6"
-        android:strokeColor="#3A121426"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M68,37 L76,37 L76,75 L68,75"
-        android:strokeWidth="6"
-        android:strokeColor="#3A121426"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M47,48 L54,41 L54,71 M47,71 L61,71"
-        android:strokeWidth="6.2"
-        android:strokeColor="#3A121426"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
-    <path
-        android:fillColor="#3A121426"
-        android:pathData="M62.5,37.8 a3.3,3.3 0 1,0 0,6.6 a3.3,3.3 0 1,0 0,-6.6" />
+        android:fillColor="#050608"
+        android:pathData="M36,30 L78,30 Q84,30 84,36 L84,78 Q84,84 78,84 L36,84 Q30,84 30,78 L30,36 Q30,30 36,30 Z" />
 
-    <!-- Left Bracket [ -->
+    <!-- Mechanical Keycap Chassis -->
+    <path
+        android:fillColor="#1A1E29"
+        android:strokeColor="#3A4256"
+        android:strokeWidth="1.8"
+        android:pathData="M32,26 L74,26 Q80,26 80,32 L80,74 Q80,80 74,80 L32,80 Q26,80 26,74 L26,32 Q26,26 32,26 Z" />
+
+    <!-- Top Signal-Orange Instrument Strip -->
+    <path
+        android:fillColor="#FF8A1E"
+        android:pathData="M34,27 L72,27 Q78,27 78,31 L28,31 Q28,27 34,27 Z" />
+
+    <!-- Left Array Bracket [ -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M40,35 L32,35 L32,73 L40,73"
-        android:strokeWidth="6"
-        android:strokeColor="#FFFFFF"
+        android:pathData="M40,42 L34,42 L34,68 L40,68"
+        android:strokeWidth="4.2"
+        android:strokeColor="#F3F5F8"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 
-    <!-- Right Bracket ] -->
+    <!-- Right Array Bracket ] -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M68,35 L76,35 L76,73 L68,73"
-        android:strokeWidth="6"
-        android:strokeColor="#FFFFFF"
+        android:pathData="M66,42 L72,42 L72,68 L66,68"
+        android:strokeWidth="4.2"
+        android:strokeColor="#F3F5F8"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 
-    <!-- Mint Emerald '1' -->
+    <!-- Signal-Orange '+' -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M47,46 L54,39 L54,69 M47,69 L61,69"
-        android:strokeWidth="6.2"
-        android:strokeColor="#2EE59D"
+        android:pathData="M43,55 L53,55 M48,50 L48,60"
+        android:strokeWidth="4.0"
+        android:strokeColor="#FF8A1E"
+        android:strokeLineCap="round" />
+
+    <!-- Signal-Orange '1' -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M56.5,48.5 L61,44 L61,66 M56.5,66 L65.5,66"
+        android:strokeWidth="4.4"
+        android:strokeColor="#FF8A1E"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
-
-    <!-- Streak Orange Off-By-One Index Dot -->
-    <path
-        android:fillColor="#FFB830"
-        android:pathData="M62.5,35.8 a3.3,3.3 0 1,0 0,6.6 a3.3,3.3 0 1,0 0,-6.6" />
 </vector>

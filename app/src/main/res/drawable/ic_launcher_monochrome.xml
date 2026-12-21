@@ -5,31 +5,38 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
+    <!-- Left Array Bracket [ -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M40,35 L32,35 L32,73 L40,73"
-        android:strokeWidth="6"
+        android:pathData="M39,40 L32,40 L32,70 L39,70"
+        android:strokeWidth="5.0"
         android:strokeColor="#FFFFFF"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 
+    <!-- Right Array Bracket ] -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M68,35 L76,35 L76,73 L68,73"
-        android:strokeWidth="6"
+        android:pathData="M67,40 L74,40 L74,70 L67,70"
+        android:strokeWidth="5.0"
         android:strokeColor="#FFFFFF"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 
+    <!-- '+' -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M47,46 L54,39 L54,69 M47,69 L61,69"
-        android:strokeWidth="6.2"
+        android:pathData="M41.5,55 L52.5,55 M47,49.5 L47,60.5"
+        android:strokeWidth="4.6"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+
+    <!-- '1' -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M56.5,47.5 L61.5,42.5 L61.5,67.5 M56.5,67.5 L66.5,67.5"
+        android:strokeWidth="4.8"
         android:strokeColor="#FFFFFF"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
-
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M62.5,35.8 a3.3,3.3 0 1,0 0,6.6 a3.3,3.3 0 1,0 0,-6.6" />
 </vector>

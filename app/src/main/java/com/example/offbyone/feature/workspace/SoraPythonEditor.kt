@@ -292,12 +292,12 @@ fun PythonSymbolAccessoryBar(
                             color = if (isTab) {
                                 MaterialTheme.colorScheme.primaryContainer
                             } else {
-                                MaterialTheme.colorScheme.surfaceContainerLow
+                                MaterialTheme.colorScheme.surfaceContainerHigh
                             },
                             border = BorderStroke(
                                 1.dp,
                                 if (isTab) {
-                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.40f)
                                 } else {
                                     MaterialTheme.colorScheme.outlineVariant
                                 }
@@ -308,7 +308,7 @@ fun PythonSymbolAccessoryBar(
                         ) {
                             Box(
                                 contentAlignment = Alignment.Center,
-                                modifier = Modifier.padding(horizontal = 11.dp)
+                                modifier = Modifier.padding(horizontal = 12.dp)
                             ) {
                                 Text(
                                     text = if (isTab) "TAB" else symbol,
@@ -317,7 +317,7 @@ fun PythonSymbolAccessoryBar(
                                     color = if (isTab) {
                                         MaterialTheme.colorScheme.onPrimaryContainer
                                     } else {
-                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                        MaterialTheme.colorScheme.onSurface
                                     }
                                 )
                             }

@@ -5,11 +5,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -18,231 +17,145 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.offbyone.core.ui.theme.LocalSemanticColors
+import com.example.offbyone.core.ui.theme.MonoTabularStyle
 
-private val PillShape = RoundedCornerShape(999.dp)
+private val BadgeShape = RoundedCornerShape(6.dp)
 
+/**
+ * Signature 3-bar signal difficulty meter + crisp label.
+ * Easy = 1 emerald bar, Medium = 2 amber bars, Hard = 3 crimson bars.
+ */
 @Composable
 fun DifficultyBadge(
     difficulty: String,
     modifier: Modifier = Modifier
 ) {
     val semantics = LocalSemanticColors.current
-    val (dotColor, textColor, containerColor) = when (difficulty.lowercase()) {
-        "easy" -> Triple(semantics.easyDot, semantics.easyText, semantics.easyContainer)
-        "medium" -> Triple(semantics.mediumDot, semantics.mediumText, semantics.mediumContainer)
-        "hard" -> Triple(semantics.hardDot, semantics.hardText, semantics.hardContainer)
-        else -> Triple(
+    val (bg, fg, barColor, activeBars) = when (difficulty.lowercase()) {
+        "easy" -> Quad4(semantics.easyContainer, semantics.easyText, semantics.easyDot, 1)
+        "medium" -> Quad4(semantics.mediumContainer, semantics.mediumText, semantics.mediumDot, 2)
+        "hard" -> Quad4(semantics.hardContainer, semantics.hardText, semantics.hardDot, 3)
+        else -> Quad4(
+            MaterialTheme.colorScheme.surfaceContainerHigh,
             MaterialTheme.colorScheme.onSurfaceVariant,
-            MaterialTheme.colorScheme.onSurfaceVariant,
-            MaterialTheme.colorScheme.surfaceContainerHigh
+            MaterialTheme.colorScheme.outline,
+            0
         )
     }
 
     Surface(
-        modifier = modifier.semantics { contentDescription = "Difficulty: $difficulty" },
-        shape = PillShape,
-        color = containerColor,
-        border = BorderStroke(1.dp, dotColor.copy(alpha = 0.30f)),
+        modifier = modifier,
+        shape = BadgeShape,
+        color = bg,
+        border = BorderStroke(1.dp, barColor.copy(alpha = 0.45f)),
         tonalElevation = 0.dp,
         shadowElevation = 0.dp
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(5.dp)
         ) {
-            Box(
-                modifier = Modifier
-                    .size(6.dp)
-                    .clip(CircleShape)
-                    .background(dotColor)
-            )
+            if (activeBars > 0) {
+                Row(
+                    verticalAlignment = Alignment.Bottom,
+                    horizontalArrangement = Arrangement.spacedBy(1.5.dp)
+                ) {
+                    val heights = listOf(5.dp, 8.dp, 11.dp)
+                    heights.forEachIndexed { idx, h ->
+                        val filled = idx < activeBars
+                        Box(
+                            modifier = Modifier
+                                .width(2.5.dp)
+                                .height(h)
+                                .clip(RoundedCornerShape(1.dp))
+                                .background(
+                                    if (filled) barColor else barColor.copy(alpha = 0.22f)
+                                )
+                        )
+                    }
+                }
+            }
             Text(
-                text = difficulty,
-                color = textColor,
-                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                maxLines = 1,
-                softWrap = false
+                text = difficulty.uppercase(),
+                style = MonoTabularStyle.copy(
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.4.sp
+                ),
+                color = fg
             )
         }
     }
 }
 
+/**
+ * Crisp coding-judge verdict stamp ([AC], [WA], [TLE], [RE], [CE]).
+ */
 @Composable
 fun VerdictBadge(
     verdict: String,
     modifier: Modifier = Modifier
 ) {
     val semantics = LocalSemanticColors.current
-    val (dotColor, textColor, containerColor, label) = when (verdict.uppercase()) {
-        "AC" -> BadgeQuad(semantics.easyDot, semantics.ac, semantics.acContainer, "AC · Accepted")
-        "WA" -> BadgeQuad(semantics.hardDot, semantics.wa, semantics.waContainer, "WA · Wrong Answer")
-        "TLE" -> BadgeQuad(semantics.mediumDot, semantics.tle, semantics.tleContainer, "TLE · Time Limit")
-        "RE" -> BadgeQuad(semantics.reCeDot, semantics.re, semantics.reContainer, "RE · Runtime Error")
-        "CE" -> BadgeQuad(semantics.reCeDot, semantics.ce, semantics.ceContainer, "CE · Compile Error")
-        else -> BadgeQuad(
-            MaterialTheme.colorScheme.onSurfaceVariant,
-            MaterialTheme.colorScheme.onSurfaceVariant,
+    val (bg, fg, label) = when (verdict.uppercase()) {
+        "AC" -> Triple(semantics.acContainer, semantics.ac, "AC · PASSED")
+        "WA" -> Triple(semantics.waContainer, semantics.wa, "WA · WRONG")
+        "TLE" -> Triple(semantics.tleContainer, semantics.tle, "TLE · TIMEOUT")
+        "RE" -> Triple(semantics.reCeContainer, semantics.reCe, "RE · RUNTIME")
+        "CE" -> Triple(semantics.reCeContainer, semantics.reCe, "CE · SYNTAX")
+        else -> Triple(
             MaterialTheme.colorScheme.surfaceContainerHigh,
-            verdict
+            MaterialTheme.colorScheme.onSurfaceVariant,
+            verdict.uppercase()
         )
     }
 
     Surface(
-        modifier = modifier.semantics { contentDescription = "Verdict: $label" },
-        shape = PillShape,
-        color = containerColor,
-        border = BorderStroke(1.dp, dotColor.copy(alpha = 0.35f)),
-        tonalElevation = 0.dp,
-        shadowElevation = 0.dp
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(6.dp)
-                    .clip(CircleShape)
-                    .background(dotColor)
-            )
-            Text(
-                text = label,
-                color = textColor,
-                style = MaterialTheme.typography.labelLarge,
-                maxLines = 1,
-                softWrap = false
-            )
-        }
-    }
-}
-
-@Composable
-fun PracticeOnlyBadge(
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        modifier = modifier.semantics { contentDescription = "Practice only, no automated Python judge" },
-        shape = PillShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier,
+        shape = BadgeShape,
+        color = bg,
+        border = BorderStroke(1.5.dp, fg.copy(alpha = 0.65f)),
         tonalElevation = 0.dp,
         shadowElevation = 0.dp
     ) {
         Text(
-            text = "Practice only",
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.labelMedium,
-            maxLines = 1,
-            softWrap = false,
+            text = label,
+            style = MonoTabularStyle.copy(
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.6.sp
+            ),
+            color = fg,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
         )
     }
 }
 
 @Composable
-fun QualityVerificationBadge(
-    verificationStatus: String,
-    dataQualityStatus: String,
-    qualityFlags: List<String> = emptyList(),
-    modifier: Modifier = Modifier
-) {
-    val semantics = LocalSemanticColors.current
-    val isWarning = verificationStatus.equals("unverified", ignoreCase = true) ||
-        dataQualityStatus.equals("needs-review", ignoreCase = true) ||
-        dataQualityStatus.equals("unverified", ignoreCase = true) ||
-        qualityFlags.isNotEmpty()
-    val isVerified = verificationStatus.contains("verified", ignoreCase = true) && !isWarning
-
-    if (!isWarning && !isVerified && verificationStatus.isBlank() && dataQualityStatus.isBlank()) {
-        return
-    }
-
-    val label = when {
-        isWarning && qualityFlags.isNotEmpty() -> "Review · ${qualityFlags.size} flag(s)"
-        verificationStatus.equals("unverified", ignoreCase = true) -> "Unverified"
-        dataQualityStatus.equals("needs-review", ignoreCase = true) -> "Needs Review"
-        isVerified -> "Verified"
-        else -> verificationStatus.ifBlank { dataQualityStatus }
-    }
-
-    val (bg, fg, border) = when {
-        isWarning -> Triple(semantics.mediumContainer, semantics.mediumText, semantics.mediumDot.copy(alpha = 0.35f))
-        isVerified -> Triple(semantics.easyContainer, semantics.easyText, semantics.easyDot.copy(alpha = 0.3f))
-        else -> Triple(
-            MaterialTheme.colorScheme.surfaceContainerHigh,
-            MaterialTheme.colorScheme.onSurfaceVariant,
-            MaterialTheme.colorScheme.outlineVariant
-        )
-    }
-
+fun PracticeOnlyBadge(modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
-        shape = PillShape,
-        color = bg,
-        border = BorderStroke(1.dp, border),
+        shape = BadgeShape,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         tonalElevation = 0.dp,
         shadowElevation = 0.dp
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            Icon(
-                imageVector = when {
-                    isWarning -> AppIcons.WarningAmber
-                    isVerified -> AppIcons.Verified
-                    else -> AppIcons.Info
-                },
-                contentDescription = null,
-                tint = fg,
-                modifier = Modifier.size(13.dp)
-            )
-            Text(
-                text = label,
-                color = fg,
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                maxLines = 1,
-                softWrap = false
-            )
-        }
-    }
-}
-
-@Composable
-fun HeuristicDisclaimerRow(
-    text: String,
-    modifier: Modifier = Modifier
-) {
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-        Icon(
-            imageVector = AppIcons.Info,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(14.dp)
-        )
         Text(
-            text = text,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            text = "PRACTICE ONLY",
+            style = MonoTabularStyle.copy(
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold
+            ),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
         )
     }
 }
 
-private data class BadgeQuad(
-    val dot: Color,
-    val text: Color,
-    val container: Color,
-    val label: String
-)
+private data class Quad4<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)
